@@ -1,4 +1,10 @@
-import { Restaurant } from "@/types/restaurant";
+import RestaurantA from "@/restaurants/RestaurantA/RestaurantA";
+import RestaurantB from "@/restaurants/RestaurantB/RestaurantB";
+
+const restaurantMap = {
+  "test-restaurant-a": RestaurantA,
+  "test-restaurant-b": RestaurantB,
+};
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -12,39 +18,18 @@ export default async function RestaurantPage({ params }: Props) {
     { cache: "no-store" }
   );
 
-  const data: Restaurant | null = await res.json();
+  const data = await res.json();
 
   if (!data) {
     return <div className="p-8">Restaurant not found</div>;
   }
 
-  return (
-    <main className="min-h-screen bg-gray-50 p-8">
-      <h1 className="text-3xl font-bold mb-6">{data.name}</h1>
+  const Component =
+    restaurantMap[slug as keyof typeof restaurantMap];
 
-      {data.menu.map((menu, i) =>
-        menu.menu_category.map((category, j) => (
-          <div key={`${i}-${j}`} className="mb-8">
-            <h2 className="text-xl font-semibold mb-3">
-              {category.name}
-            </h2>
+  if (!Component) {
+    return <div className="p-8">Restaurant not implemented</div>;
+  }
 
-            <div className="bg-white rounded-lg shadow-sm">
-              {category.menu_item.map((item) => (
-                <div
-                  key={item.item_id}
-                  className="flex justify-between border-b last:border-none px-4 py-3"
-                >
-                  <span>{item.name}</span>
-                  <span className="font-medium">
-                    ${Number(item.price).toFixed(2)}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))
-      )}
-    </main>
-  );
+  return <Component data={data} />;
 }
