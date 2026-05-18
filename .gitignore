@@ -1,0 +1,22 @@
+# Node
+node_modules/
+npm-debug.log
+
+# Env files (IMPORTANT for security)
+.env
+.env.local
+
+# Next.js
+.next/
+out/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Prisma (optional)
+generated/
+
